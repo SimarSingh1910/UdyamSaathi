@@ -93,6 +93,12 @@ Before anyone calls a number, the owner proves it is theirs and chooses how:
 
 Codes are generated and checked by the app (providers only deliver them): each lasts 10 minutes and allows 5 tries. A number can start 3 checks per 10 minutes, and one IP 10 per hour. The web form gets a 30-minute signed token that `/api/orders` and `/api/requests` require. On WhatsApp, the chat's own number counts as verified; a different number goes through the same check. Without providers, demo mode shows the code on screen (on in development; set `PHONE_VERIFY_DEMO=1` for a hosted demo). In production with neither a provider nor demo mode, no method is available and orders can't be placed.
 
+## Contributions
+
+- Implemented AES-256-GCM encrypted persistent storage.
+- Added customer phone-number tokenisation before persistence.
+- Added secure phone detokenisation during data loading.
+
 ## Accel back office (`/admin`)
 
 Sign in with `ADMIN_PASSCODE` (default `accel-demo`); in demo mode the home page signs you in.
